@@ -1,8 +1,3 @@
---============================================================
--- BOMB JUMP v10.8.3 — FakeBomb + GoldBomb
--- Visual plugin + posição em pixels + bomb jump sincronizado
---============================================================
-
 local HAS_FS = (type(writefile) == "function" and type(readfile) == "function"
                 and type(isfile) == "function")
 local HAS_CUSTOM_ASSET = (type(getcustomasset) == "function")
