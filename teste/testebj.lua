@@ -33,7 +33,7 @@ local defaultCfg = {
     panelPY         = -1,
     panelOpen       = true,
     panelMin        = false,
-    panelSmall      = false,
+    panelScale      = 1,
     activeTab       = "Bomb Jump",
     transparency    = 0.04,
     launchPower     = 34,
@@ -1508,14 +1508,14 @@ local function CreatePanel()
     }, sizeBtn)
     stroke(icon, Theme.White, 1.5)
 
-    local scaler = create("UIScale", { Scale = cfg.panelSmall and 0.5 or 1 }, panel)
+    local scaler = create("UIScale", { Scale = cfg.panelScale }, panel)
     if cfg.panelPX >= 0 and cfg.panelPY >= 0 then
         local x, y = clampOffset(cfg.panelPX, cfg.panelPY,
             panelWidth * scaler.Scale, panelHeight * scaler.Scale)
         panel.Position = UDim2.fromOffset(x, y)
     end
-    State.UICallbacks.panelSmall = function()
-        scaler.Scale = cfg.panelSmall and 0.5 or 1
+    State.UICallbacks.panelScale = function()
+        scaler.Scale = cfg.panelScale
     end
 
     local lastTap = 0
@@ -1523,9 +1523,12 @@ local function CreatePanel()
         local now = os.clock()
         if now - lastTap > 0.4 then lastTap = now return end
         lastTap = 0
-        save("panelSmall", not cfg.panelSmall)
+        local nextScale = 1
+        if cfg.panelScale > 0.85 then nextScale = 0.7
+        elseif cfg.panelScale > 0.6 then nextScale = 0.5 end
+        save("panelScale", nextScale)
         PlaySound(Sounds.Click)
-        tween(scaler, { Scale = cfg.panelSmall and 0.5 or 1 })
+        tween(scaler, { Scale = nextScale })
     end)
 
     local dragInput = nil
